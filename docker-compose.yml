@@ -1,0 +1,79 @@
+services:
+  # Backend API service
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: graph-theory-api
+    environment:
+      - PORT=8080
+      - GIN_MODE=release
+    ports:
+      - "8080:8080"
+    networks:
+      - graph-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped
+    # Use the built image binary; do not mount local source (which would hide the
+    # compiled binary) and run the compiled program directly.
+    command: ["/app/main"]
+    labels:
+      - "com.example.description=Graph Theory Backend API"
+
+  # Frontend service
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: graph-theory-ui
+    environment:
+      - REACT_APP_API_URL=http://backend:8080
+    ports:
+      - "3000:3000"
+    networks:
+      - graph-network
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+    labels:
+      - "com.example.description=Graph Theory React Frontend"
+
+networks:
+  graph-network:
+    driver: bridge
+
+volumes:
+  backend-data:
+    driver: local
+
+# Usage Instructions:
+# ===================
+# 1. Build and start containers:
+#    docker-compose up --build
+#
+# 2. Stop containers:
+#    docker-compose down
+#
+# 3. View logs:
+#    docker-compose logs -f
+#
+# 4. Access services:
+#    Frontend: http://localhost:3000
+#    Backend API: http://localhost:8080
+#    Health Check: http://localhost:8080/health
+#
+# 5. Rebuild a specific service:
+#    docker-compose build --no-cache backend
+#    docker-compose build --no-cache frontend

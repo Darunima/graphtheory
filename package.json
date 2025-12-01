@@ -1,0 +1,24 @@
+{
+  "name": "graphtheory",
+  "version": "1.0.0",
+  "private": true,
+  "homepage": "https://Darunima.github.io/graphtheory",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:dev": "vite build --mode development",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d dist -b gh-pages"
+  },
+  "dependencies": {
+    "lovable-tagger": "^1.1.11"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.7.0",
+    "eslint": "^8.0.0",
+    "gh-pages": "^5.0.0",
+    "vite": "^5.0.0"
+  }
+}

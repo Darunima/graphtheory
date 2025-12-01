@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Dark theme - Deep space background */
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+
+    /* Cards with glass morphism */
+    --card: 225 30% 10%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 225 30% 10%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Cyan primary for data visualization */
+    --primary: 195 100% 50%;
+    --primary-foreground: 222 47% 6%;
+
+    /* Secondary with subtle purple */
+    --secondary: 250 40% 20%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 225 20% 15%;
+    --muted-foreground: 217 20% 60%;
+
+    /* Coral accent for highlights */
+    --accent: 12 100% 65%;
+    --accent-foreground: 222 47% 6%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    /* Subtle borders */
+    --border: 225 20% 20%;
+    --input: 225 20% 18%;
+    --ring: 195 100% 50%;
+
+    --radius: 1rem;
+
+    /* Graph visualization colors */
+    --node-default: 250 60% 60%;
+    --node-visited: 195 100% 50%;
+    --node-current: 12 100% 65%;
+    --node-path: 142 76% 56%;
+    --node-frontier: 38 92% 50%;
+    --edge-default: 225 15% 30%;
+    --edge-active: 142 76% 56%;
+    
+    /* Glow effects */
+    --glow-primary: 0 0 20px hsl(195 100% 50% / 0.5);
+    --glow-accent: 0 0 20px hsl(12 100% 65% / 0.5);
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(195 100% 50%), hsl(250 60% 60%));
+    --gradient-accent: linear-gradient(135deg, hsl(12 100% 65%), hsl(35 100% 60%));
+    --gradient-dark: linear-gradient(180deg, hsl(222 47% 8%), hsl(222 47% 4%));
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background: linear-gradient(180deg, hsl(222 47% 6%), hsl(222 47% 4%));
+    min-height: 100vh;
+  }
+  
+  /* Smooth animations */
+  * {
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer utilities {
+  /* Glass morphism effect */
+  .glass {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  
+  /* Glow effects */
+  .glow-primary {
+    box-shadow: var(--glow-primary);
+  }
+  
+  .glow-accent {
+    box-shadow: var(--glow-accent);
+  }
+  
+  /* Animated gradient text */
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Pulse animation for nodes */
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 10px hsl(195 100% 50% / 0.3);
+    }
+    50% {
+      box-shadow: 0 0 25px hsl(195 100% 50% / 0.8);
+    }
+  }
+  
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+  
+  /* Shimmer animation */
+  @keyframes shimmer {
+    0% {
+      background-position: -1000px 0;
+    }
+    100% {
+      background-position: 1000px 0;
+    }
+  }
+  
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.1),
+      transparent
+    );
+    background-size: 1000px 100%;
+    animation: shimmer 3s infinite;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
